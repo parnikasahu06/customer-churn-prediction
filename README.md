@@ -1,99 +1,128 @@
-# 🚀 Customer Churn Prediction (Machine Learning Project)
+# 📊 Customer Churn Prediction Project
 
-## 📌 Problem Statement
-
-Customer churn is a major challenge for telecom companies, leading to revenue loss.  
-The goal of this project is to **predict which customers are likely to churn** and provide insights to reduce churn.
+This project analyzes customer churn behavior in a telecom company and builds a machine learning model to predict whether a customer will leave (churn) or stay.
 
 ---
 
 ## 🎯 Objective
-
-- Build a machine learning model to predict churn  
-- Identify key factors influencing churn  
-- Provide business recommendations  
+- Identify key factors affecting churn  
+- Perform exploratory data analysis (EDA)  
+- Build and evaluate prediction models  
+- Improve model performance using class imbalance handling  
 
 ---
 
-## 📊 Dataset
-
-- Telecom customer dataset  
+## 📁 Dataset Information
+- Customer-level telecom dataset  
 - Each row represents one customer  
 - Target variable: **Churn (0 = No, 1 = Yes)**  
+- Includes both categorical and numerical features  
+
+⚠️ `customerID` is only an identifier and not used for prediction.
 
 ---
 
-## ⚙️ Approach
+## 🔍 Exploratory Data Analysis
 
-1. Data Cleaning  
-2. Exploratory Data Analysis (EDA)  
-3. Feature Engineering  
-4. Model Building (Logistic Regression)  
-5. Model Evaluation  
-6. Model Improvement (Class Balancing)  
+### 📌 Churn Distribution
+![Churn Distribution](outputs/charts/churn_distribution.png)
+
+👉 Majority of customers are non-churn → dataset is imbalanced.
 
 ---
 
-## 📈 Model Performance
+### 👩‍🦰 Churn by Gender
+![Churn by Gender](outputs/charts/churn_by_gender.png)
 
-### Initial Model:
+👉 No significant difference observed between male and female customers.
+
+---
+
+### 👴 Churn by Senior Citizen
+![Churn by Senior Citizen](outputs/charts/churn_by_senior_citizen.png)
+
+👉 Senior citizens have a higher churn rate compared to non-senior customers.
+
+---
+
+### 📄 Churn by Contract Type
+![Churn by Contract Type](outputs/charts/churn_by_contract_type.png)
+
+👉 Customers with month-to-month contracts are more likely to churn.
+
+---
+
+### 💳 Churn by Payment Method
+![Churn by Payment Method](outputs/charts/churn_by_PaymentMethod.png)
+
+👉 Customers using electronic check show higher churn behavior.
+
+---
+
+### 📅 Tenure vs Churn
+![Tenure vs Churn](outputs/charts/TenureVsChurn.png)
+
+👉 Customers with low tenure are more likely to churn.
+
+---
+
+### 💰 Monthly Charges vs Churn
+![Monthly Charges vs Churn](outputs/charts/MonthlyChargesVsChurn.png)
+
+👉 Higher monthly charges are associated with higher churn.
+
+---
+
+### 📊 Tenure Distribution
+![Tenure Distribution](outputs/charts/tenure_distribution.png)
+
+👉 Many customers are in early tenure stages, indicating risk of churn.
+
+---
+
+## 🤖 Initial Model Performance
+
 - Accuracy: **78%**
-- Recall (Churn): **47% ❌**
+- Recall (Churn): **0.47 ❌**
+- False Negatives: **197 ❌**
 
-👉 Model failed to detect many churn customers  
+👉 The model failed to correctly identify many churn customers.
 
 ---
 
-### Improved Model:
+## 🚀 Improved Model (Handling Class Imbalance)
+
 - Accuracy: **73%**
-- Recall (Churn): **80% ✅**
+- Recall (Churn): **0.80 ✅**
+- Better detection of churn customers  
 
-👉 Significant improvement in detecting churn customers  
-
----
-
-## 🔍 Key Insights
-
-- Fiber optic users show higher churn  
-- Electronic check users churn more  
-- Customers with low tenure are high-risk  
-- Senior citizens show higher churn probability  
-- Lack of bundled services increases churn  
+👉 Accuracy slightly decreased, but model became significantly better at identifying churn customers (which is more important in real-world scenarios).
 
 ---
 
-## 💡 Business Recommendations
+### 📊 Feature Importance
+![Feature Importance](outputs/charts/feature_importance.png)
 
-- Offer bundled service packages  
-- Improve fiber service quality/pricing  
-- Promote auto-payment methods  
-- Focus on early customer retention  
-- Provide better support for senior citizens  
-
----
-
-## 🧠 Key Learning
-
-In churn prediction, **recall is more important than accuracy**, as identifying potential churn customers is critical for business.
+👉 Top factors affecting churn:
+- MultipleLines (No phone service)
+- Fiber optic internet service
+- Electronic check payment method
+- Senior citizen
+- Paperless billing
 
 ---
 
-## 🚀 Tools & Technologies
+## ✅ Conclusion
 
-- Python  
-- Pandas, NumPy  
-- Seaborn, Matplotlib  
-- Scikit-learn  
-
----
-
-## 📌 Conclusion
-
-This project demonstrates how machine learning can be used to:
-- Predict customer churn  
-- Identify key drivers  
-- Provide actionable business insights  
+- Churn is strongly influenced by **tenure, contract type, and service usage**
+- Class imbalance significantly impacts model performance
+- Improved model prioritizes **recall**, making it more useful for business decisions
 
 ---
+
+## 🚀 Future Improvements
+- Use advanced models (Random Forest, XGBoost)
+- Hyperparameter tuning
+- Deploy as a web application (Flask/Streamlit)
 
 ⭐ If you like this project, feel free to star the repository!
